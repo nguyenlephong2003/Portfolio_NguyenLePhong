@@ -22,9 +22,7 @@ const About = ({ language }) => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Luôn hiển thị nếu là mobile
-  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  const isVisible = isMobile ? true : (inView || forceVisible);
+  const isVisible = inView || forceVisible;
 
   const skills = [
     { icon: <FiCode />, title: 'Frontend', desc: 'React, HTML, CSS, Tailwind CSS, JavaScript' },
@@ -36,7 +34,7 @@ const About = ({ language }) => {
   ];
 
   return (
-    <section id="about" className="about" ref={ref}>
+    <section id="about" className={`about${inView ? ' fade-in' : ''}`} ref={ref}>
       <div className="container">
         <motion.div
           className="section-header"

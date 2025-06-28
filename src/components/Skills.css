@@ -2,6 +2,9 @@
   padding: 100px 0;
   background: var(--bg-primary);
   position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: none;
 }
 
 .container {
@@ -246,6 +249,8 @@
   .skill-tag:hover {
     transform: none;
   }
+  
+  .fade-in { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
 
 @media (max-width: 480px) {
@@ -289,4 +294,7 @@
     padding: 0.3rem 0.6rem;
     font-size: 0.75rem;
   }
-} 
+}
+
+.fade-in { opacity: 0; transform: translateY(40px); animation: fadeInUp 0.8s ease-out forwards; animation-delay: 0.2s; }
+@keyframes fadeInUp { to { opacity: 1; transform: none; } } 

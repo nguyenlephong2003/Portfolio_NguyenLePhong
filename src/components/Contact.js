@@ -5,11 +5,7 @@ import { FiMail, FiPhone, FiMapPin, FiSend, FiGithub, FiFacebook } from 'react-i
 import './Contact.css';
 
 const Contact = ({ language }) => {
-  const [ref, inView] = useInView({
-    threshold: 0.1,
-    triggerOnce: true,
-    rootMargin: '-50px 0px'
-  });
+  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true, rootMargin: '-50px 0px' });
 
   const [forceVisible, setForceVisible] = useState(false);
 
@@ -22,17 +18,7 @@ const Contact = ({ language }) => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Additional mobile detection and handling
-  useEffect(() => {
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    
-    if (isMobile) {
-      // Force visibility immediately on mobile
-      setForceVisible(true);
-    }
-  }, []);
-
-  const isVisible = inView || forceVisible;
+  const isVisible = inView;
 
   const [formData, setFormData] = useState({
     email: '',
@@ -77,7 +63,7 @@ const Contact = ({ language }) => {
   ];
 
   return (
-    <section id="contact" className="contact" ref={ref}>
+    <section id="contact" className={`contact${inView ? ' fade-in' : ''}`} ref={ref}>
       <div className="container">
         <motion.div
           className="section-header"

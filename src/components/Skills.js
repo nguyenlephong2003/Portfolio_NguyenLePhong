@@ -41,11 +41,11 @@ const Skills = ({ language }) => {
       title: 'Frontend Development',
       icon: <FiCode />,
       skills: [
-        { name: 'React.js', level: 90 },
-        { name: 'HTML/CSS', level: 95 },
-        { name: 'JavaScript', level: 85 },
-        { name: 'TypeScript', level: 80 },
-        { name: 'Next.js', level: 75 }
+        { name: 'React', level: 90 },
+        { name: 'HTML', level: 95 },
+        { name: 'CSS', level: 95 },
+        { name: 'Tailwind CSS', level: 85 },
+        { name: 'JavaScript', level: 85 }
       ]
     },
     {
@@ -54,9 +54,7 @@ const Skills = ({ language }) => {
       skills: [
         { name: 'Flutter', level: 85 },
         { name: 'FlutterFlow', level: 90 },
-        { name: 'Android Studio', level: 80 },
-        { name: 'Java', level: 75 },
-        { name: 'Dart', level: 85 }
+        { name: 'Android', level: 80 }
       ]
     },
     {
@@ -67,7 +65,7 @@ const Skills = ({ language }) => {
         { name: 'PHP', level: 80 },
         { name: 'Python', level: 75 },
         { name: 'C#', level: 70 },
-        { name: 'Express.js', level: 80 }
+        { name: 'Firebase', level: 80 }
       ]
     },
     {
@@ -78,13 +76,14 @@ const Skills = ({ language }) => {
         { name: 'MongoDB', level: 80 },
         { name: 'Oracle', level: 75 },
         { name: 'Git', level: 90 },
-        { name: 'Docker', level: 70 }
+        { name: 'Docker', level: 70 },
+        { name: 'CI/CD', level: 70 }
       ]
     }
   ];
 
   return (
-    <section id="skills" className="skills" ref={ref}>
+    <section id="skills" className={`skills${inView ? ' fade-in' : ''}`} ref={ref}>
       <div className="container">
         <motion.div 
           className="section-header"

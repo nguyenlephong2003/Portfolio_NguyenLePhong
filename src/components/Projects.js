@@ -96,7 +96,7 @@ const Projects = ({ language }) => {
     : projects.filter(project => project.category === activeFilter);
 
   return (
-    <section id="projects" className="projects" ref={ref}>
+    <section id="projects" className={`projects${inView ? ' fade-in' : ''}`} ref={ref}>
       <div className="container">
         <motion.div 
           className="section-header"

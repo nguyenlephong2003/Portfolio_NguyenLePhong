@@ -208,6 +208,8 @@
   left: 50%;
   transform: translateX(-50%);
   animation: bounce 2s infinite;
+  opacity: 0;
+  animation: fadeInScrollArrow 1s 2s forwards;
 }
 
 .scroll-arrow {
@@ -229,6 +231,11 @@
   60% {
     transform: translateX(-50%) translateY(-5px);
   }
+}
+
+@keyframes fadeInScrollArrow {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Mouse parallax effect */
@@ -328,6 +335,10 @@
   .hero-social {
     justify-content: center;
   }
+  
+  .scroll-indicator {
+    display: none !important;
+  }
 }
 
 @media (max-width: 480px) {
@@ -348,5 +359,28 @@
     width: 40px;
     height: 40px;
     font-size: 1rem;
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeInUp 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Đảm bảo trên mobile vẫn luôn thấy */
+@media (max-width: 768px) {
+  .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 } 

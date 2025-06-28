@@ -2,6 +2,9 @@
   padding: 100px 0;
   background: var(--bg-primary);
   position: relative;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: none;
 }
 
 .container {
@@ -313,4 +316,8 @@
     height: 40px;
     font-size: 1rem;
   }
-} 
+}
+
+.fade-in { opacity: 0; transform: translateY(40px); animation: fadeInUp 0.8s ease-out forwards; animation-delay: 0.2s; }
+@keyframes fadeInUp { to { opacity: 1; transform: none; } }
+@media (max-width: 768px) { .fade-in { opacity: 1 !important; transform: none !important; animation: none !important; } } 
