@@ -1,139 +1,87 @@
-# Portfolio Nguyễn Lê Phong
+# Portfolio_NguyenLePhong
 
-Portfolio cá nhân với thiết kế 3D hiện đại, được xây dựng bằng React JS và các công nghệ web hiện đại.
+A modern, responsive portfolio website built with React featuring multi-language support (English/Vietnamese) and night mode.
 
-## 🚀 Tính năng
+## 🌟 Features
 
-- **Thiết kế 3D đẹp mắt** với hiệu ứng Three.js và Framer Motion
-- **Dark mode mặc định** với giao diện hiện đại
-- **Responsive design** tương thích mọi thiết bị
-- **Loading screen** với hiệu ứng 3D cube
-- **Smooth scrolling** và animations
-- **Contact form** hoạt động
-- **SEO optimized**
+- **Multi-language Support**: Switch between English and Vietnamese
+- **Night Mode**: Toggle between dark and light themes
+- **Responsive Design**: Works perfectly on desktop, tablet, and mobile
+- **Modern UI/UX**: Beautiful animations and smooth transitions
+- **3D Elements**: Interactive 3D sphere using Three.js
+- **Contact Form**: Direct email integration
+- **Project Showcase**: Filter projects by category
 
-## 🛠️ Công nghệ sử dụng
+## 🚀 Technologies Used
 
-- **React 18** - Framework chính
-- **Three.js** - Hiệu ứng 3D
+- **React 18** - Frontend framework
 - **Framer Motion** - Animations
+- **Three.js** - 3D graphics
 - **React Icons** - Icon library
-- **CSS3** - Styling với CSS Variables
-- **React Intersection Observer** - Scroll animations
+- **CSS3** - Styling with custom properties
+- **GitHub Pages** - Deployment
 
-## 📦 Cài đặt
+## 📱 Sections
 
-1. **Clone repository:**
+- **Hero**: Introduction with 3D sphere animation
+- **About**: Personal information and skills
+- **Skills**: Technical skills with progress bars
+- **Projects**: Portfolio projects with filtering
+- **Contact**: Contact form and information
+- **Footer**: Quick links and social media
+
+## 🎨 Design Features
+
+- **Gradient Backgrounds**: Beautiful color transitions
+- **Particle Effects**: Animated background particles
+- **Hover Animations**: Interactive elements
+- **Smooth Scrolling**: Navigation between sections
+- **Loading Screen**: Animated loading experience
+
+## 🌐 Languages
+
+- **English**: Default language
+- **Vietnamese**: Full translation support
+- **Language Toggle**: Easy switching in header
+
+## 🎯 Getting Started
+
+### Prerequisites
+- Node.js (v14 or higher)
+- npm or yarn
+
+### Installation
 ```bash
-git clone <repository-url>
-cd Portfolio_NguyenLePhong_1
-```
+# Clone the repository
+git clone https://github.com/nguyenlephong2003/Portfolio_NguyenLePhong.git
 
-2. **Cài đặt dependencies:**
-```bash
+# Navigate to project directory
+cd Portfolio_NguyenLePhong
+
+# Install dependencies
 npm install
-```
 
-3. **Chạy dự án:**
-```bash
+# Start development server
 npm start
 ```
 
-4. **Build cho production:**
+### Build for Production
 ```bash
 npm run build
 ```
 
-## 🎨 Cấu trúc dự án
+## 📧 Contact
 
-```
-src/
-├── components/
-│   ├── Header.js          # Navigation header
-│   ├── Hero.js           # Hero section với 3D
-│   ├── About.js          # Thông tin về tôi
-│   ├── Skills.js         # Kỹ năng và công nghệ
-│   ├── Projects.js       # Dự án đã thực hiện
-│   ├── Experience.js     # Kinh nghiệm làm việc
-│   ├── Contact.js        # Form liên hệ
-│   ├── Footer.js         # Footer
-│   └── LoadingScreen.js  # Loading screen 3D
-├── App.js                # Component chính
-├── index.js              # Entry point
-└── index.css             # Global styles
-```
-
-## 🌟 Tính năng chính
-
-### Hero Section
-- Hiệu ứng 3D sphere với Three.js
-- Particle effects
-- Smooth animations
-- Responsive design
-
-### Skills Section
-- Progress bars với animations
-- Skill categories
-- Technology tags
-
-### Projects Section
-- Filter projects by category
-- Hover effects
-- Project links (GitHub, Live demo)
-
-### Contact Section
-- Working contact form
-- Social media links
-- Contact information
-
-## 📱 Responsive Design
-
-Website được tối ưu cho:
-- Desktop (1200px+)
-- Tablet (768px - 1199px)
-- Mobile (320px - 767px)
-
-## 🎯 Thông tin cá nhân
-
-- **Tên:** Nguyễn Lê Phong
-- **Vị trí:** Fullstack Developer
-- **Kinh nghiệm:** 2+ năm
-- **Địa chỉ:** TPHCM, Việt Nam
-- **Email:** nlphongg10@gmail.com
-- **SĐT:** 0378783660
-- **Công ty hiện tại:** Maysoft
-
-## 🚀 Kỹ năng
-
-### Frontend
-- React.js, HTML/CSS, JavaScript
-- TypeScript, Next.js
-
-### Mobile
-- Flutter, FlutterFlow
-- Android Studio, Java, Dart
-
-### Backend
-- Node.js, PHP, Python, C#
-- Express.js
-
-### Database
-- SQL, MongoDB, Oracle
-
-### Tools
-- Git, Docker, CI/CD
-- UI/UX Design
+- **Email**: nlphongg10@gmail.com
+- **Phone**: 0378783660
+- **Location**: Ho Chi Minh City, Vietnam
+- **GitHub**: [nguyenlephong2003](https://github.com/nguyenlephong2003)
+- **Facebook**: [phong10.me](https://facebook.com/phong10.me)
 
 ## 📄 License
 
-MIT License - Xem file LICENSE để biết thêm chi tiết.
-
-## 🤝 Liên hệ
-
-- **Email:** nlphongg10@gmail.com
-- **Phone:** 0378783660
-- **Location:** TPHCM, Việt Nam
+This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-Được tạo với ❤️ bằng React và Three.js 
+**Nguyen Le Phong** - Fullstack Developer 
