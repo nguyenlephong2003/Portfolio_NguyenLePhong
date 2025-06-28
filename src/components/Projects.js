@@ -19,16 +19,16 @@ const Projects = ({ language }) => {
       description: language === 'vi' ? 'Ứng dụng di động giúp mua bán trao đổi hàng hóa, thuê dịch vụ vệ sinh sửa chữa,...' : 'Mobile application for buying, selling, exchanging goods, hiring cleaning and repair services,...',
       category: 'mobile',
       technologies: ['Flutter', 'Firebase', 'NodeJS', 'MongoDB', 'Figma', 'Trello'],
-      live: 'https://play.google.com/store/apps/details?id=com.example.fasthub',
+      live: 'https://apps.apple.com/us/app/fasthub/id6504519772',
       image: '/fasthubmobile.png',
     },
     {
       id: 2,
-      title: language === 'vi' ? 'Web Admin quản lý dữu liệu của các chung cư' : 'Web Admin for apartment data management',
+      title: language === 'vi' ? 'Web Admin quản lý dữu liệu của các chung cư (FastHub)' : 'Web Admin for apartment data management (FastHub)',
       description: language === 'vi' ? 'Quản lý người dùng hàng hóa, dịch vụ, báo cáo, phân quyền, giao diện trực quan.' : 'Manage users, goods, services, reports, permissions, intuitive interface.',
       category: 'web',
       technologies: ['HTML', 'CSS', 'NodeJS', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
-      live: 'https://fasthub-admin.example.com',
+      live: 'https://apps.apple.com/us/app/fasthub/id6504519772',
       image: '/adminsitefasthub.png',
     },
     {
@@ -37,7 +37,7 @@ const Projects = ({ language }) => {
       description: language === 'vi' ? 'Ứng dụng di động cho phép người dùng quả lý được nông trại, mùa vụ cũng như là nhiệm vụ được phân công,...' : 'Mobile application allowing users to manage farms, crops as well as assigned tasks,...',
       category: 'mobile',
       technologies: ['Flutter', 'Firebase', 'NodeJS', 'MongoDB', 'Figma', 'Trello'],
-      live: 'https://play.google.com/store/apps/details?id=com.example.farmtrace',
+      live: 'https://apps.apple.com/us/app/farmtrace/id6745075399',
       image: '/farmtracemobile.png',
     },
     {
@@ -46,7 +46,7 @@ const Projects = ({ language }) => {
       description: language === 'vi' ? 'Quảng lý dữ liệu, nhiệm vụ, nông trại, mùa vụ, sản lượng, báo cáo, giao diện trực quan, người dùng, phân quyền,...' : 'Manage data, tasks, farms, crops, yields, reports, intuitive interface, users, permissions,...',
       category: 'web',
       technologies: ['HTML', 'CSS', 'NodeJS', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
-      live: 'https://farmtrace-admin.example.com',
+      live: 'https://apps.apple.com/us/app/farmtrace/id6745075399',
       image: '/adminsitefarmtrace.png',
     },
     {
@@ -55,7 +55,7 @@ const Projects = ({ language }) => {
       description: language === 'vi' ? 'Trang giới thiệu, quảng bá, hướng dẫn sử dụng và đăng ký cho ứng dụng FastHub.' : 'Introduction page, promotion, usage guide and registration for FastHub application.',
       category: 'web',
       technologies: ['HTML', 'CSS', 'React', 'Figma', 'Trello'],
-      live: 'https://fasthub-landing.example.com',
+      live: 'https://www.fasthub.vn/',
       image: '/landingpagefasthub.png',
     },
   ];
