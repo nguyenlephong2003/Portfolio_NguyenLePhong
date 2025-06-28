@@ -22,17 +22,9 @@ const About = ({ language }) => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Additional mobile detection and handling
-  useEffect(() => {
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    
-    if (isMobile) {
-      // Force visibility immediately on mobile
-      setForceVisible(true);
-    }
-  }, []);
-
-  const isVisible = inView || forceVisible;
+  // Luôn hiển thị nếu là mobile
+  const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  const isVisible = isMobile ? true : (inView || forceVisible);
 
   const skills = [
     { icon: <FiCode />, title: 'Frontend', desc: 'React, HTML, CSS, Tailwind CSS, JavaScript' },
