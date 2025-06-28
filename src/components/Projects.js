@@ -39,7 +39,7 @@ const Projects = ({ language }) => {
   const projects = [
     {
       id: 1,
-      title: language === 'vi' ? 'Mobile dành cho các chung cư khắp Việt Nam (FastHub)' : 'Mobile app for apartments across Vietnam (FastHub)',
+      title: language === 'vi' ? 'Mobile App dành cho các chung cư khắp Việt Nam (FastHub)' : 'Mobile app for apartments across Vietnam (FastHub)',
       description: language === 'vi' ? 'Ứng dụng di động giúp mua bán trao đổi hàng hóa, thuê dịch vụ vệ sinh sửa chữa,...' : 'Mobile application for buying, selling, exchanging goods, hiring cleaning and repair services,...',
       category: 'mobile',
       technologies: ['Flutter', 'Firebase', 'NodeJS', 'MongoDB', 'Figma', 'Trello'],
@@ -48,7 +48,7 @@ const Projects = ({ language }) => {
     },
     {
       id: 2,
-      title: language === 'vi' ? 'Web Admin quản lý dữu liệu của các chung cư (FastHub)' : 'Web Admin for apartment data management (FastHub)',
+      title: language === 'vi' ? 'Web Admin quản lý dữ liệu của các chung cư (FastHub)' : 'Web Admin for apartment data management (FastHub)',
       description: language === 'vi' ? 'Quản lý người dùng hàng hóa, dịch vụ, báo cáo, phân quyền, giao diện trực quan.' : 'Manage users, goods, services, reports, permissions, intuitive interface.',
       category: 'web',
       technologies: ['HTML', 'CSS', 'NodeJS', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
