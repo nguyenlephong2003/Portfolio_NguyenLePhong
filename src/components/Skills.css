@@ -233,6 +233,19 @@
     padding: 0.4rem 0.8rem;
     font-size: 0.8rem;
   }
+  
+  /* Ensure content is always visible on mobile */
+  .skills-grid,
+  .additional-skills {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  /* Disable hover effects on mobile */
+  .skill-category:hover,
+  .skill-tag:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 480px) {

@@ -46,6 +46,46 @@ section {
   .container {
     padding: 0 15px;
   }
+  
+  /* Ensure all sections are visible on mobile */
+  section * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  /* Disable hover effects on mobile */
+  .btn:hover,
+  .card:hover {
+    transform: none !important;
+  }
+  
+  /* Optimize for mobile performance */
+  * {
+    transition: none !important;
+  }
+  
+  /* Ensure proper touch targets */
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Additional mobile optimizations */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 10px;
+  }
+  
+  section {
+    padding: 40px 0;
+  }
+  
+  /* Force visibility for very small screens */
+  .App * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Smooth transitions */

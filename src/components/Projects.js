@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { FiGithub, FiExternalLink, FiCode, FiSmartphone, FiGlobe, FiMonitor } from 'react-icons/fi';
@@ -6,9 +6,33 @@ import './Projects.css';
 
 const Projects = ({ language }) => {
   const [ref, inView] = useInView({
-    threshold: 0.3,
-    triggerOnce: true
+    threshold: 0.1,
+    triggerOnce: true,
+    rootMargin: '-50px 0px'
   });
+
+  const [forceVisible, setForceVisible] = useState(false);
+
+  useEffect(() => {
+    // Fallback: force visibility after 2 seconds if not triggered by scroll
+    const timer = setTimeout(() => {
+      setForceVisible(true);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Additional mobile detection and handling
+  useEffect(() => {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    
+    if (isMobile) {
+      // Force visibility immediately on mobile
+      setForceVisible(true);
+    }
+  }, []);
+
+  const isVisible = inView || forceVisible;
 
   const [activeFilter, setActiveFilter] = useState('all');
 
@@ -77,7 +101,7 @@ const Projects = ({ language }) => {
         <motion.div 
           className="section-header"
           initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
           <h2 className="section-title">{language === 'vi' ? 'Dự Án' : 'Projects'}</h2>
@@ -87,7 +111,7 @@ const Projects = ({ language }) => {
         <motion.div 
           className="project-filters"
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           {filters.filter(f => f.id !== 'desktop').map((filter) => (
@@ -112,7 +136,7 @@ const Projects = ({ language }) => {
                 key={project.id}
                 className={`project-card ${project.featured ? 'featured' : ''}`}
                 initial={{ opacity: 0, y: 50 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
+                animate={isVisible ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.3 + index * 0.1 }}
                 whileHover={{ y: -10 }}
               >
@@ -148,7 +172,7 @@ const Projects = ({ language }) => {
         <motion.div 
           className="projects-cta"
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.8 }}
         >
           <p>{language === 'vi' ? 'Bạn có muốn xem thêm dự án của tôi không?' : 'Would you like to see more of my projects?'}</p>

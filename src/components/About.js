@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { FiCode, FiSmartphone, FiDatabase, FiServer, FiUsers, FiAward } from 'react-icons/fi';
@@ -6,9 +6,33 @@ import './About.css';
 
 const About = ({ language }) => {
   const [ref, inView] = useInView({
-    threshold: 0.3,
-    triggerOnce: true
+    threshold: 0.1,
+    triggerOnce: true,
+    rootMargin: '-50px 0px'
   });
+  
+  const [forceVisible, setForceVisible] = useState(false);
+
+  useEffect(() => {
+    // Fallback: force visibility after 2 seconds if not triggered by scroll
+    const timer = setTimeout(() => {
+      setForceVisible(true);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Additional mobile detection and handling
+  useEffect(() => {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    
+    if (isMobile) {
+      // Force visibility immediately on mobile
+      setForceVisible(true);
+    }
+  }, []);
+
+  const isVisible = inView || forceVisible;
 
   const skills = [
     { icon: <FiCode />, title: 'Frontend', desc: 'React, HTML, CSS, Tailwind CSS, JavaScript' },
@@ -25,7 +49,7 @@ const About = ({ language }) => {
         <motion.div
           className="section-header"
           initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
           <h2 className="section-title">{language === 'vi' ? 'Về Tôi' : 'About Me'}</h2>
@@ -36,7 +60,7 @@ const About = ({ language }) => {
           <motion.div
             className="about-text"
             initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            animate={isVisible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <h3>Nguyen Le Phong</h3>
@@ -82,7 +106,7 @@ const About = ({ language }) => {
           <motion.div
             className="about-visual"
             initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            animate={isVisible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <div className="about-card">
@@ -95,7 +119,7 @@ const About = ({ language }) => {
                     key={index}
                     className="skill-item"
                     initial={{ opacity: 0, scale: 0.8 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : {}}
+                    animate={isVisible ? { opacity: 1, scale: 1 } : {}}
                     transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
                     whileHover={{ scale: 1.05 }}
                   >
@@ -116,7 +140,7 @@ const About = ({ language }) => {
         <motion.div
           className="about-timeline"
           initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <h3>{language === 'vi' ? 'Hành Trình Sự Nghiệp' : 'Career Journey'}</h3>

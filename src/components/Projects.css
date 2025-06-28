@@ -264,6 +264,21 @@
   .projects-cta p {
     font-size: 1rem;
   }
+  
+  /* Ensure content is always visible on mobile */
+  .projects-grid,
+  .project-filters,
+  .projects-cta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  /* Disable hover effects on mobile */
+  .project-card:hover,
+  .filter-btn:hover,
+  .project-icon-link:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 480px) {

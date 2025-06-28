@@ -1,6 +1,10 @@
 .about {
   padding: 100px 0;
   position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .section-header {
@@ -299,6 +303,8 @@
 @media (max-width: 768px) {
   .about {
     padding: 60px 0;
+    min-height: auto;
+    display: block;
   }
   
   .section-title {
@@ -363,6 +369,20 @@
   .timeline-content p {
     font-size: 0.9rem;
   }
+  
+  /* Ensure content is always visible on mobile */
+  .about-content,
+  .about-timeline {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  /* Disable hover effects on mobile */
+  .highlight-item:hover,
+  .skill-item:hover,
+  .timeline-content:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 480px) {
@@ -386,5 +406,51 @@
   
   .skill-content h5 {
     margin-bottom: 0.5rem;
+  }
+  
+  /* Force visibility for very small screens */
+  .about * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  /* Ensure proper spacing */
+  .about {
+    padding: 40px 0;
+  }
+  
+  .about-content {
+    gap: 2rem;
+  }
+  
+  .about-highlights {
+    gap: 0.8rem;
+  }
+}
+
+/* Additional mobile optimizations */
+@media (max-width: 360px) {
+  .about {
+    padding: 30px 0;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+  }
+  
+  .about-text h3 {
+    font-size: 1.3rem;
+  }
+  
+  .about-description {
+    font-size: 0.9rem;
+  }
+  
+  .highlight-number {
+    font-size: 1.5rem;
+  }
+  
+  .highlight-text {
+    font-size: 0.8rem;
   }
 } 

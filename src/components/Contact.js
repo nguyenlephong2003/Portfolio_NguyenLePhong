@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { FiMail, FiPhone, FiMapPin, FiSend, FiGithub, FiFacebook } from 'react-icons/fi';
@@ -6,9 +6,33 @@ import './Contact.css';
 
 const Contact = ({ language }) => {
   const [ref, inView] = useInView({
-    threshold: 0.3,
-    triggerOnce: true
+    threshold: 0.1,
+    triggerOnce: true,
+    rootMargin: '-50px 0px'
   });
+
+  const [forceVisible, setForceVisible] = useState(false);
+
+  useEffect(() => {
+    // Fallback: force visibility after 2 seconds if not triggered by scroll
+    const timer = setTimeout(() => {
+      setForceVisible(true);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Additional mobile detection and handling
+  useEffect(() => {
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    
+    if (isMobile) {
+      // Force visibility immediately on mobile
+      setForceVisible(true);
+    }
+  }, []);
+
+  const isVisible = inView || forceVisible;
 
   const [formData, setFormData] = useState({
     email: '',
@@ -58,7 +82,7 @@ const Contact = ({ language }) => {
         <motion.div
           className="section-header"
           initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
         >
           <h2 className="section-title">{language === 'vi' ? 'Liên Hệ' : 'Contact'}</h2>
@@ -69,7 +93,7 @@ const Contact = ({ language }) => {
           <motion.div
             className="contact-info"
             initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            animate={isVisible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <h3>{language === 'vi' ? 'Thông Tin Liên Hệ' : 'Contact Information'}</h3>
@@ -81,7 +105,7 @@ const Contact = ({ language }) => {
                   key={index}
                   className="contact-item"
                   initial={{ opacity: 0, y: 20 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  animate={isVisible ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
                 >
                   <div className="contact-icon">
@@ -134,7 +158,7 @@ const Contact = ({ language }) => {
           <motion.div
             className="contact-form"
             initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            animate={isVisible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
             <h3>{language === 'vi' ? 'Gửi Tin Nhắn' : 'Send Message'}</h3>
@@ -185,7 +209,7 @@ const Contact = ({ language }) => {
         <motion.div
           className="contact-cta"
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <h3>{language === 'vi' ? 'Sẵn sàng cho dự án tiếp theo?' : 'Ready for the next project?'}</h3>

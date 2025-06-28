@@ -240,6 +240,19 @@
   .contact-cta p {
     font-size: 1rem;
   }
+  
+  /* Ensure content is always visible on mobile */
+  .contact-content,
+  .contact-cta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  /* Disable hover effects on mobile */
+  .contact-item:hover,
+  .social-icons a:hover {
+    transform: none;
+  }
 }
 
 @media (max-width: 480px) {
