@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Sphere, MeshDistortMaterial } from '@react-three/drei';
-import { FiGithub, FiFacebook, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
+import { FiGithub, FiFacebook, FiMail, FiPhone, FiMapPin, FiGlobe } from 'react-icons/fi';
 import './Hero.css';
 
 const Hero = ({ language }) => {
@@ -110,7 +110,7 @@ const Hero = ({ language }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1 }}
             >
-              Nguyen Le Phong
+              NGUYEN LE PHONG (Finley)
             </motion.h1>
             
             <motion.h2
@@ -119,7 +119,7 @@ const Hero = ({ language }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 1.2 }}
             >
-              Fullstack Developer
+              Full-stack Developer
             </motion.h2>
             
             <motion.p
@@ -129,8 +129,8 @@ const Hero = ({ language }) => {
               transition={{ duration: 0.8, delay: 1.4 }}
             >
               {language === 'vi' 
-                ? 'Lập trình viên Fullstack với 2 năm kinh nghiệm trong phát triển ứng dụng web và mobile. Chuyên về React, Flutter, Node JS và các công nghệ hiện đại khác.'
-                : 'Fullstack developer with 2 years of experience in web and mobile app development. Specialized in React, Flutter, Node JS and other modern technologies.'
+                ? 'Full-stack Developer với hơn 2 năm kinh nghiệm xây dựng và duy trì ứng dụng web và mobile trên cả front-end và back-end.'
+                : 'Full-stack Developer with over 2 years of experience building and maintaining web and mobile applications across both front-end and back-end.'
               }
             </motion.p>
 
@@ -152,6 +152,7 @@ const Hero = ({ language }) => {
                 <FiMail />
                 <span>nlphongg10@gmail.com</span>
               </div>
+             
             </motion.div>
 
             <motion.div

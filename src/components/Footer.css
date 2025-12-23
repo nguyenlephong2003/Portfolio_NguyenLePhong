@@ -250,7 +250,7 @@
     flex-direction: column;
     gap: 0.25rem;
   }
-}
+} 
 
 .night-mode .footer {
   background: linear-gradient(90deg, #e3f0ff 0%, #e5e7ef 60%, #e6e0ff 100%);

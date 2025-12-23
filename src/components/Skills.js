@@ -38,46 +38,49 @@ const Skills = ({ language }) => {
 
   const skillCategories = [
     {
-      title: 'Frontend Development',
+      title: language === 'vi' ? 'Frontend Development' : 'Frontend Development',
       icon: <FiCode />,
       skills: [
+        { name: 'HTML/CSS', level: 95 },
+        { name: 'JavaScript', level: 90 },
+        { name: 'TypeScript', level: 85 },
         { name: 'React', level: 90 },
-        { name: 'HTML', level: 95 },
-        { name: 'CSS', level: 95 },
-        { name: 'Tailwind CSS', level: 85 },
-        { name: 'JavaScript', level: 85 }
+        { name: 'Next.js', level: 80 },
+        { name: 'Vue.js', level: 80 },
+        { name: 'Tailwind CSS', level: 90 },
+        { name: 'Bootstrap', level: 85 },
+        { name: 'jQuery', level: 80 },
+        { name: 'Vite', level: 80 }
       ]
     },
     {
-      title: 'Mobile Development',
+      title: language === 'vi' ? 'Mobile Development' : 'Mobile Development',
       icon: <FiMobile />,
       skills: [
-        { name: 'Flutter', level: 85 },
-        { name: 'FlutterFlow', level: 90 },
-        { name: 'Android', level: 80 }
+        { name: 'Flutter', level: 90 },
+        { name: 'FlutterFlow', level: 95 }
       ]
     },
     {
-      title: 'Backend Development',
+      title: language === 'vi' ? 'Backend Development' : 'Backend Development',
       icon: <FiServer />,
       skills: [
-        { name: 'Node JS', level: 85 },
-        { name: 'PHP', level: 80 },
-        { name: 'Python', level: 75 },
-        { name: 'C#', level: 70 },
-        { name: 'Firebase', level: 80 }
+        { name: 'Node.js', level: 90 },
+        { name: 'Express.js', level: 85 },
+        { name: 'C#/.NET', level: 75 },
+        { name: 'SQL', level: 90 },
+        { name: 'MongoDB', level: 90 },
+        { name: 'Redis', level: 80 },
+        { name: 'RabbitMQ', level: 75 }
       ]
     },
     {
-      title: 'Database & Tools',
+      title: language === 'vi' ? 'Cloud & Deployment' : 'Cloud & Deployment',
       icon: <FiDatabase />,
       skills: [
-        { name: 'SQL', level: 85 },
-        { name: 'MongoDB', level: 80 },
-        { name: 'Oracle', level: 75 },
-        { name: 'Git', level: 90 },
-        { name: 'Docker', level: 70 },
-        { name: 'CI/CD', level: 70 }
+        { name: 'Firebase', level: 90 },
+        { name: 'GCP', level: 80 },
+        { name: 'CI/CD', level: 80 }
       ]
     }
   ];
@@ -148,9 +151,10 @@ const Skills = ({ language }) => {
           <h3>{language === 'vi' ? 'Kỹ Năng Bổ Sung' : 'Additional Skills'}</h3>
           <div className="skills-tags">
             {[
-              'UI/UX Design', 'RESTful APIs', 'GraphQL', 'Redux', 'Context API',
-              'Responsive Design', 'Progressive Web Apps', 'Firebase', 'AWS',
-              'CI/CD', 'Agile/Scrum', 'Jira', 'Postman', 'VS Code', 'Figma'
+              'Basics: Networking/Internet', 'Data Structures & Algorithms', 'OOP', 'Functional Programming', 'Design Patterns',
+              'State Management', 'UI libraries',
+              'Jest', 'Hashing', 'Asymmetric Encryption', 'JWT', 'Cookies',
+              'AI basics'
             ].map((skill, index) => (
               <motion.span
                 key={index}

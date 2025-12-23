@@ -1,0 +1,26 @@
+{
+  "short_name": "Nguyen Le Phong",
+  "name": "Nguyen Le Phong - Full-stack Developer Portfolio",
+  "description": "Full-stack Developer tại Ho Chi Minh City với 2+ năm kinh nghiệm. Chuyên React, Flutter, Node.js, MongoDB, Firebase.",
+  "icons": [
+    {
+      "src": "fasthubmobile.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "fasthubmobile.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "orientation": "portrait-primary",
+  "categories": ["portfolio", "developer", "technology"],
+  "lang": "vi",
+  "dir": "ltr"
+}
+

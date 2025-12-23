@@ -37,46 +37,92 @@ const Projects = ({ language }) => {
   const [activeFilter, setActiveFilter] = useState('all');
 
   const projects = [
+    // PETPET Projects
     {
       id: 1,
-      title: language === 'vi' ? 'Mobile App dành cho các chung cư khắp Việt Nam (FastHub)' : 'Mobile app for apartments across Vietnam (FastHub)',
-      description: language === 'vi' ? 'Ứng dụng di động giúp mua bán trao đổi hàng hóa, thuê dịch vụ vệ sinh sửa chữa,...' : 'Mobile application for buying, selling, exchanging goods, hiring cleaning and repair services,...',
+      title: language === 'vi' ? 'PETPET Mobile' : 'PETPET Mobile',
+      description: language === 'vi' 
+        ? 'Nền tảng all-in-one để quản lý bán hàng, sản phẩm, giá cả, khách hàng, nhà cung cấp, nhân viên và kho hàng, tích hợp với Sapo và nhiều cổng thanh toán. Team Leader (hiện tại): Dẫn dắt toàn bộ hệ thống, bao gồm admin dashboard (với workflow builder), landing page APIs, và ứng dụng mobile đa nền tảng. Quản lý build và release app trên Apple App Store và Google Play. Hiện đang vận hành 10 cửa hàng tại TP.HCM, với kế hoạch mở rộng toàn quốc vào năm sau.'
+        : 'An all-in-one platform for managing sales, products, pricing, customers, suppliers, employees, and warehouses, integrated with Sapo and multiple payment gateways. Team Leader (current): Leading the full system, including admin dashboard (with workflow builder), landing page APIs, and cross-platform mobile app. Managed app build and release on the Apple App Store and Google Play. Currently operating 10 stores in Ho Chi Minh City, with plans to expand nationwide next year.',
       category: 'mobile',
-      technologies: ['Flutter', 'Firebase', 'NodeJS', 'MongoDB', 'Figma', 'Trello'],
+      technologies: ['Flutter', 'React', 'Node.js', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
+      live: 'https://apps.apple.com/vn/app/petpet/id6746782670',
+      image: '/pet_mobile.jpg',
+    },
+    {
+      id: 2,
+      title: language === 'vi' ? 'PETPET Landing Page' : 'PETPET Landing Page',
+      description: language === 'vi'
+        ? 'Trang giới thiệu, quảng bá, hướng dẫn sử dụng và đăng ký cho ứng dụng PETPET.'
+        : 'Introduction page, promotion, usage guide and registration for PETPET application.',
+      category: 'web',
+      technologies: ['HTML', 'CSS', 'React', 'Figma', 'Trello'],
+      live: 'https://petpet.vn/',
+      image: '/pet_landing.jpg',
+    },
+    {
+      id: 3,
+      title: language === 'vi' ? 'PETPET Admin Site' : 'PETPET Admin Site',
+      description: language === 'vi'
+        ? 'Quản lý bán hàng, sản phẩm, giá cả, khách hàng, nhà cung cấp, nhân viên và kho hàng, giao diện trực quan, phân quyền.'
+        : 'Manage sales, products, pricing, customers, suppliers, employees and warehouses, intuitive interface, permissions.',
+      category: 'web',
+      technologies: ['HTML', 'CSS', 'Node.js', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
+      live: 'https://petpet.vn/',
+      image: '/pet_admin.jpg',
+    },
+    // FarmTrace Projects
+    {
+      id: 4,
+      title: language === 'vi' ? 'FarmTrace Mobile' : 'FarmTrace Mobile',
+      description: language === 'vi'
+        ? 'Nền tảng quản lý nông nghiệp cho 200+ nông trại, 200+ nông dân và 1,000+ vụ thu hoạch, với các tính năng quản lý nhà cung cấp & hợp tác xã, truy xuất nguồn gốc sản phẩm, dự báo sản lượng AI, bản đồ, báo cáo và kiểm soát truy cập dựa trên vai trò. Mobile Developer (ban đầu): Xây dựng và duy trì ứng dụng Flutter, tích hợp RESTful APIs, và xử lý release trên App Store & Google Play. Team Leader (hiện tại): Dẫn dắt toàn bộ hệ thống (admin dashboard, backend APIs, mobile app), giám sát bảo trì, sửa lỗi, tối ưu hiệu suất và tính năng mới.'
+        : 'An agricultural management platform for 200+ farms, 200+ farmers, and 1,000+ harvests, featuring supplier & cooperative management, product traceability, AI yield forecasting, mapping, reporting, and role-based access control. Mobile Developer (initially): Built and maintained the Flutter app, integrated RESTful APIs, and handled App Store & Google Play releases. Team Leader (current): Leading the full system (admin dashboard, backend APIs, mobile app), overseeing maintenance, bug fixes, performance optimization, and new features.',
+      category: 'mobile',
+      technologies: ['Flutter', 'Firebase', 'Node.js', 'MongoDB', 'Figma', 'Trello'],
+      live: 'https://apps.apple.com/vn/app/farmtrace/id6745075399',
+      image: '/farmtracemobile.png',
+    },
+    {
+      id: 5,
+      title: language === 'vi' ? 'FarmTrace Admin Site' : 'FarmTrace Admin Site',
+      description: language === 'vi'
+        ? 'Quản lý dữ liệu, nhiệm vụ, nông trại, mùa vụ, sản lượng, báo cáo, giao diện trực quan, người dùng, phân quyền.'
+        : 'Manage data, tasks, farms, crops, yields, reports, intuitive interface, users, permissions.',
+      category: 'web',
+      technologies: ['HTML', 'CSS', 'Node.js', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
+      live: 'https://apps.apple.com/vn/app/farmtrace/id6745075399',
+      image: '/adminsitefarmtrace.png',
+    },
+    // FastHub Projects
+    {
+      id: 6,
+      title: language === 'vi' ? 'FastHub Mobile' : 'FastHub Mobile',
+      description: language === 'vi'
+        ? 'FastHub là ứng dụng tiện ích toàn diện được thiết kế để đơn giản hóa cuộc sống hàng ngày cho cư dân chung cư bằng cách cung cấp quyền truy cập vào nhiều dịch vụ và tiện ích gia đình thông qua một nền tảng, bao gồm dọn dẹp nhà cửa, giặt ủi, bảo trì, giao hàng bưu kiện và một marketplace tích hợp cho các mặt hàng thiết yếu.'
+        : 'FastHub is a comprehensive utility app designed to simplify daily life for apartment residents by providing access to a wide range of household services and conveniences through one platform, including housekeeping, laundry, maintenance, package delivery, and an integrated marketplace for essential items.',
+      category: 'mobile',
+      technologies: ['Flutter', 'Firebase', 'Node.js', 'MongoDB', 'Figma', 'Trello'],
       live: 'https://apps.apple.com/us/app/fasthub/id6504519772',
       image: '/fasthubmobile.png',
     },
     {
-      id: 2,
-      title: language === 'vi' ? 'Web Admin quản lý dữ liệu của các chung cư (FastHub)' : 'Web Admin for apartment data management (FastHub)',
-      description: language === 'vi' ? 'Quản lý người dùng hàng hóa, dịch vụ, báo cáo, phân quyền, giao diện trực quan.' : 'Manage users, goods, services, reports, permissions, intuitive interface.',
+      id: 7,
+      title: language === 'vi' ? 'FastHub Admin Site' : 'FastHub Admin Site',
+      description: language === 'vi'
+        ? 'Quản lý người dùng, hàng hóa, dịch vụ, báo cáo, phân quyền, giao diện trực quan.'
+        : 'Manage users, goods, services, reports, permissions, intuitive interface.',
       category: 'web',
-      technologies: ['HTML', 'CSS', 'NodeJS', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
-      live: 'https://apps.apple.com/us/app/fasthub/id6504519772',
+      technologies: ['HTML', 'CSS', 'Node.js', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
+      live: 'https://www.fasthub.vn/',
       image: '/adminsitefasthub.png',
     },
     {
-      id: 3,
-      title: language === 'vi' ? 'Mobile App quản lý nông trại và sản lượng cho nông dân (FarmTrace)' : 'Mobile App for farm and yield management for farmers (FarmTrace)',
-      description: language === 'vi' ? 'Ứng dụng di động cho phép người dùng quả lý được nông trại, mùa vụ cũng như là nhiệm vụ được phân công,...' : 'Mobile application allowing users to manage farms, crops as well as assigned tasks,...',
-      category: 'mobile',
-      technologies: ['Flutter', 'Firebase', 'NodeJS', 'MongoDB', 'Figma', 'Trello'],
-      live: 'https://apps.apple.com/us/app/farmtrace/id6745075399',
-      image: '/farmtracemobile.png',
-    },
-    {
-      id: 4,
-      title: language === 'vi' ? 'Web Admin quản lý nông trại và sản lượng cho nông dân (FarmTrace)' : 'Web Admin for farm and yield management for farmers (FarmTrace)',
-      description: language === 'vi' ? 'Quảng lý dữ liệu, nhiệm vụ, nông trại, mùa vụ, sản lượng, báo cáo, giao diện trực quan, người dùng, phân quyền,...' : 'Manage data, tasks, farms, crops, yields, reports, intuitive interface, users, permissions,...',
-      category: 'web',
-      technologies: ['HTML', 'CSS', 'NodeJS', 'MongoDB', 'Firebase', 'Figma', 'Trello'],
-      live: 'https://apps.apple.com/us/app/farmtrace/id6745075399',
-      image: '/adminsitefarmtrace.png',
-    },
-    {
-      id: 5,
+      id: 8,
       title: language === 'vi' ? 'Landing Page FastHub' : 'FastHub Landing Page',
-      description: language === 'vi' ? 'Trang giới thiệu, quảng bá, hướng dẫn sử dụng và đăng ký cho ứng dụng FastHub.' : 'Introduction page, promotion, usage guide and registration for FastHub application.',
+      description: language === 'vi'
+        ? 'Trang giới thiệu, quảng bá, hướng dẫn sử dụng và đăng ký cho ứng dụng FastHub.'
+        : 'Introduction page, promotion, usage guide and registration for FastHub application.',
       category: 'web',
       technologies: ['HTML', 'CSS', 'React', 'Figma', 'Trello'],
       live: 'https://www.fasthub.vn/',
