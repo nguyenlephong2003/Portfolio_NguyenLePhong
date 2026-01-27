@@ -7,17 +7,6 @@ import './Contact.css';
 const Contact = ({ language }) => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true, rootMargin: '-50px 0px' });
 
-  const [forceVisible, setForceVisible] = useState(false);
-
-  useEffect(() => {
-    // Fallback: force visibility after 2 seconds if not triggered by scroll
-    const timer = setTimeout(() => {
-      setForceVisible(true);
-    }, 2000);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   const isVisible = inView;
 
   const [formData, setFormData] = useState({
@@ -25,8 +14,6 @@ const Contact = ({ language }) => {
     subject: '',
     message: ''
   });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleInputChange = (e) => {
     setFormData({

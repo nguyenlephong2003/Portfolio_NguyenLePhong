@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiFacebook, FiMail, FiHeart, FiPhone, FiMapPin } from 'react-icons/fi';
+import { FiGithub, FiFacebook, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import './Footer.css';
 
 const Footer = ({ language }) => {

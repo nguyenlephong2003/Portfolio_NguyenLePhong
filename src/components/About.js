@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiCode, FiSmartphone, FiDatabase, FiServer, FiUsers, FiAward } from 'react-icons/fi';
+import { FiCode, FiSmartphone, FiDatabase, FiServer, FiAward } from 'react-icons/fi';
 import './About.css';
 
 const About = ({ language }) => {
