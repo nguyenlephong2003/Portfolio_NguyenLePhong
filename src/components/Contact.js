@@ -122,7 +122,7 @@ const Contact = ({ language }) => {
                   <FiGithub />
                 </motion.a>
                 <motion.a
-                  href="https://facebook.com/phong10.me"
+                  href="https://facebook.com/finley353.itsme"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.2, y: -5 }}

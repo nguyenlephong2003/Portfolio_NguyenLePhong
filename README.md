@@ -76,7 +76,7 @@ npm run build
 - **Phone**: 0378783660
 - **Location**: Ho Chi Minh City, Vietnam
 - **GitHub**: [nguyenlephong2003](https://github.com/nguyenlephong2003)
-- **Facebook**: [phong10.me](https://facebook.com/phong10.me)
+- **Facebook**: [Finley353.itsme](https://facebook.com/Finley353.itsme)
 
 ## 📄 License
 
