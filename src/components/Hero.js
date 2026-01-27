@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls, Sphere, MeshDistortMaterial } from '@react-three/drei';
-import { FiGithub, FiFacebook, FiMail, FiPhone, FiMapPin, FiGlobe } from 'react-icons/fi';
+import { FiGithub, FiFacebook, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import './Hero.css';
 
 const Hero = ({ language }) => {

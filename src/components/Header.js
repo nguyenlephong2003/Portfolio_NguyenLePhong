@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiMoon, FiSun, FiGlobe, FiChevronDown } from 'react-icons/fi';
+import { FiMenu, FiX, FiMoon, FiGlobe, FiChevronDown } from 'react-icons/fi';
 import { BsFillMoonStarsFill } from 'react-icons/bs';
 import './Header.css';
 
