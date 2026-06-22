@@ -1,35 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { 
-  FiCode, FiDatabase, FiServer, FiSmartphone as FiMobile
-} from 'react-icons/fi';
+import { FiCode, FiDatabase, FiServer, FiSmartphone as FiMobile } from 'react-icons/fi';
 import './Skills.css';
 
 const Skills = ({ language }) => {
-  const [ref, inView] = useInView({
-    threshold: 0.1,
-    triggerOnce: true,
-    rootMargin: '-50px 0px'
-  });
-
+  const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true, rootMargin: '-50px 0px' });
   const [forceVisible, setForceVisible] = useState(false);
+  const [activeCategory, setActiveCategory] = useState(0);
 
   useEffect(() => {
-    // Fallback: force visibility after 2 seconds if not triggered by scroll
-    const timer = setTimeout(() => {
-      setForceVisible(true);
-    }, 2000);
-
+    const timer = setTimeout(() => setForceVisible(true), 2000);
     return () => clearTimeout(timer);
   }, []);
 
-  // Additional mobile detection and handling
   useEffect(() => {
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    
-    if (isMobile) {
-      // Force visibility immediately on mobile
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
       setForceVisible(true);
     }
   }, []);
@@ -38,134 +24,124 @@ const Skills = ({ language }) => {
 
   const skillCategories = [
     {
-      title: language === 'vi' ? 'Frontend Development' : 'Frontend Development',
+      title: language === 'vi' ? 'Frontend' : 'Frontend',
       icon: <FiCode />,
       skills: [
-        { name: 'HTML/CSS', level: 95 },
-        { name: 'JavaScript', level: 90 },
-        { name: 'TypeScript', level: 85 },
-        { name: 'React', level: 90 },
-        { name: 'Next.js', level: 80 },
-        { name: 'Vue.js', level: 80 },
-        { name: 'Tailwind CSS', level: 90 },
-        { name: 'Bootstrap', level: 85 },
-        { name: 'jQuery', level: 80 },
-        { name: 'Vite', level: 80 }
+        'React', 'TypeScript', 'Next.js', 'Vue.js', 'Tailwind CSS',
+        'TanStack Query', 'TanStack Table', 'React Router', 'Vite'
       ]
     },
     {
-      title: language === 'vi' ? 'Mobile Development' : 'Mobile Development',
+      title: language === 'vi' ? 'Mobile' : 'Mobile',
       icon: <FiMobile />,
-      skills: [
-        { name: 'Flutter', level: 90 },
-        { name: 'FlutterFlow', level: 95 }
-      ]
+      skills: ['Flutter', 'FlutterFlow']
     },
     {
-      title: language === 'vi' ? 'Backend Development' : 'Backend Development',
+      title: language === 'vi' ? 'Backend' : 'Backend',
       icon: <FiServer />,
       skills: [
-        { name: 'Node.js', level: 90 },
-        { name: 'Express.js', level: 85 },
-        { name: 'C#/.NET', level: 75 },
-        { name: 'SQL', level: 90 },
-        { name: 'MongoDB', level: 90 },
-        { name: 'Redis', level: 80 },
-        { name: 'RabbitMQ', level: 75 }
+        'NestJS', 'Node.js', 'Express.js', 'Prisma',
+        'JWT/Passport', 'Swagger', 'C#/.NET'
       ]
     },
     {
-      title: language === 'vi' ? 'Cloud & Deployment' : 'Cloud & Deployment',
+      title: language === 'vi' ? 'Database & Cloud' : 'Database & Cloud',
       icon: <FiDatabase />,
-      skills: [
-        { name: 'Firebase', level: 90 },
-        { name: 'GCP', level: 80 },
-        { name: 'CI/CD', level: 80 }
-      ]
+      skills: ['MySQL', 'MongoDB', 'Redis', 'Firebase', 'GCP', 'CI/CD']
     }
   ];
+
+  const active = skillCategories[activeCategory];
 
   return (
     <section id="skills" className={`skills${inView ? ' fade-in' : ''}`} ref={ref}>
       <div className="container">
-        <motion.div 
-          className="section-header"
-          initial={{ opacity: 0, y: 50 }}
+        <motion.div
+          className="section-header section-header--left"
+          initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
         >
+          <span className="section-label">{language === 'vi' ? '02 — Kỹ năng' : '02 — Skills'}</span>
           <h2 className="section-title">{language === 'vi' ? 'Kỹ Năng & Công Nghệ' : 'Skills & Technologies'}</h2>
-          <p className="section-subtitle">{language === 'vi' ? 'Các công nghệ và kỹ năng tôi đã tích lũy trong 2 năm qua' : 'Technologies and skills I\'ve accumulated over the past 2 years'}</p>
         </motion.div>
 
-        <div className="skills-grid">
-          {skillCategories.map((category, categoryIndex) => (
-            <motion.div 
-              key={categoryIndex}
-              className="skill-category"
-              initial={{ opacity: 0, y: 50 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: categoryIndex * 0.2 }}
-            >
-              <div className="category-header">
-                <div className="category-icon">
-                  {category.icon}
-                </div>
-                <h3>{category.title}</h3>
+        <div className="skills-layout skills-layout--desktop">
+          <motion.nav
+            className="skills-sidebar"
+            initial={{ opacity: 0, x: -20 }}
+            animate={isVisible ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            {skillCategories.map((cat, i) => (
+              <button
+                key={i}
+                className={`skills-nav-btn${activeCategory === i ? ' active' : ''}`}
+                onClick={() => setActiveCategory(i)}
+              >
+                <span className="skills-nav-icon">{cat.icon}</span>
+                <span>{cat.title}</span>
+                <span className="skills-nav-count">{cat.skills.length}</span>
+              </button>
+            ))}
+          </motion.nav>
+
+          <motion.div
+            key={activeCategory}
+            className="skills-panel"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            <div className="skills-panel-header">
+              <div className="category-icon">{active.icon}</div>
+              <div>
+                <h3>{active.title}</h3>
+                <p>{active.skills.length} {language === 'vi' ? 'công nghệ' : 'technologies'}</p>
               </div>
-              
-              <div className="skills-list">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skillIndex}
-                    className="skill-item"
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={isVisible ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.5, delay: categoryIndex * 0.2 + skillIndex * 0.1 }}
-                  >
-                    <div className="skill-info">
-                      <span className="skill-name">{skill.name}</span>
-                      <span className="skill-level">{skill.level}%</span>
-                    </div>
-                    <div className="skill-bar">
-                      <motion.div
-                        className="skill-progress"
-                        initial={{ width: 0 }}
-                        animate={isVisible ? { width: `${skill.level}%` } : {}}
-                        transition={{ duration: 1, delay: categoryIndex * 0.2 + skillIndex * 0.1 }}
-                      />
-                    </div>
-                  </motion.div>
+            </div>
+            <div className="skills-panel-tags">
+              {active.skills.map((skill) => (
+                <span key={skill} className="skill-chip">{skill}</span>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Mobile: show all categories expanded */}
+        <div className="skills-mobile-all">
+          {skillCategories.map((cat) => (
+            <div key={cat.title} className="skills-panel skills-panel--mobile">
+              <div className="skills-panel-header">
+                <div className="category-icon">{cat.icon}</div>
+                <div>
+                  <h3>{cat.title}</h3>
+                  <p>{cat.skills.length} {language === 'vi' ? 'công nghệ' : 'technologies'}</p>
+                </div>
+              </div>
+              <div className="skills-panel-tags">
+                {cat.skills.map((skill) => (
+                  <span key={skill} className="skill-chip">{skill}</span>
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <motion.div 
+        <motion.div
           className="additional-skills"
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 0.7, delay: 0.4 }}
         >
-          <h3>{language === 'vi' ? 'Kỹ Năng Bổ Sung' : 'Additional Skills'}</h3>
+          <p className="card-label">{language === 'vi' ? 'Kỹ năng bổ sung' : 'Additional Skills'}</p>
           <div className="skills-tags">
             {[
-              'Basics: Networking/Internet', 'Data Structures & Algorithms', 'OOP', 'Functional Programming', 'Design Patterns',
-              'State Management', 'UI libraries',
-              'Jest', 'Hashing', 'Asymmetric Encryption', 'JWT', 'Cookies',
-              'AI basics'
-            ].map((skill, index) => (
-              <motion.span
-                key={index}
-                className="skill-tag"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={isVisible ? { opacity: 1, scale: 1 } : {}}
-                transition={{ duration: 0.3, delay: 1 + index * 0.05 }}
-                whileHover={{ scale: 1.1 }}
-              >
-                {skill}
-              </motion.span>
+              'ESLint/Prettier', 'Jest/Supertest', 'ExcelJS', 'Prisma Studio', 'Prisma Migrate',
+              'RabbitMQ', 'Asymmetric Encryption', 'AI/ML basics',
+              'Data Structures & Algorithms', 'OOP', 'Design Patterns', 'Networking'
+            ].map((skill) => (
+              <span key={skill} className="skill-tag">{skill}</span>
             ))}
           </div>
         </motion.div>
@@ -174,4 +150,4 @@ const Skills = ({ language }) => {
   );
 };
 
-export default Skills; 
+export default Skills;

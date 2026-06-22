@@ -13,66 +13,46 @@ const Experience = ({ language }) => {
   const experiences = [
     {
       id: 1,
-      company: 'Maysoft Itd.',
-      position: 'Full-stack Developer',
-      period: 'Jan 2025 - Present',
+      company: 'Global Logistics Services',
+      position: language === 'vi' ? 'Full-stack Developer · Team Lead' : 'Full-stack Developer · Team Lead',
+      period: 'Mar 2026 - Present',
       location: 'Ho Chi Minh City, Vietnam',
-      description: language === 'vi' 
-        ? 'Xây dựng và duy trì các giao diện web phức tạp sử dụng React, Next.js, Vue.js, và vanilla HTML/CSS/JavaScript. Phát triển và duy trì ứng dụng mobile với Flutter cho hỗ trợ đa nền tảng. Chẩn đoán và sửa các vấn đề hệ thống cấp thấp liên quan đến cơ chế trình duyệt (DOM, events) và framework internals (lifecycle, rendering, state management).'
-        : 'Built and maintained complex web interfaces using React, Next.js, Vue.js, and vanilla HTML/CSS/JavaScript. Developed and maintained mobile applications with Flutter for cross-platform support. Diagnosed and fixed low-level system issues related to browser mechanisms (DOM, events) and framework internals (lifecycle, rendering, state management).',
-      technologies: ['React', 'Next.js', 'Vue.js', 'Flutter', 'Node.js', 'MongoDB', 'SQL'],
-      achievements: language === 'vi' 
+      description: language === 'vi'
+        ? 'Nền tảng logistics container xử lý báo giá, booking, vận hành và trả container cho ~200 người dùng hàng ngày. Team Lead cho team 3 người — kiến trúc, code review và giao tính năng end to end.'
+        : 'Container logistics platform handling quotation, booking, operations, and container return for ~200 daily users. Team Lead for a 3-person engineering team — architecture, code review, and feature delivery end to end.',
+      technologies: ['React', 'NestJS', 'TypeScript', 'Prisma', 'MySQL', 'TanStack Query', 'Tailwind CSS', 'Jest'],
+      achievements: language === 'vi'
         ? [
-            'Tối ưu hóa hiệu suất thông qua lazy loading, caching và tối ưu hóa tài sản, cải thiện tốc độ tải trang ~60% trên web và mobile',
-            'Cải thiện hiệu suất báo cáo CRM bằng cách tối ưu hóa cả no.SQL (MongoDB) và SQL queries và indexes',
-            'Tích hợp các tính năng AI-driven (recommendation, forecasting, chatbot)'
+            'Frontend: React + Vite, TanStack Query & Table, React Router, Tailwind CSS',
+            'Backend: NestJS, Prisma, MySQL, JWT, Passport.js, Swagger, class-validator',
+            'Excel import/export qua ExcelJS; ESLint, Prettier, Jest/Supertest, Prisma Migrate cho CI/CD'
           ]
         : [
-            'Optimized performance through lazy loading, caching, and asset optimization, improving page load speed by ~60% across web and mobile',
-            'Improved CRM report performance by optimizing both no.SQL (MongoDB) and SQL queries and indexes',
-            'Integrated AI-driven features (recommendation, forecasting, chatbot)'
+            'Frontend: React + Vite, TanStack Query & Table, React Router, Tailwind CSS',
+            'Backend: NestJS, Prisma, MySQL, JWT, Passport.js, Swagger, class-validator',
+            'Excel import/export via ExcelJS; ESLint, Prettier, Jest/Supertest, and Prisma Migrate for CI/CD'
           ]
     },
     {
       id: 2,
-      company: 'Amazing Technology and Solutions Co., Ltd',
-      position: 'Front-end Developer Junior',
-      period: 'January 2024 – December 2024',
+      company: 'Maysoft Ltd.',
+      position: language === 'vi' ? 'Team Leader' : 'Team Leader',
+      period: 'Sep 2023 - Jan 2026',
       location: 'Ho Chi Minh City, Vietnam',
       description: language === 'vi'
-        ? 'Xây dựng và duy trì front-end pixel-perfect, fully responsive cho website game farming dựa trên NFT và admin dashboard live-streaming từ thiết kế Figma. Phát triển các React component có thể tái sử dụng sử dụng Tailwind CSS best practices và clean component architecture.'
-        : 'Built and maintained pixel-perfect, fully responsive front-ends for an NFT-based farming game website and a live-streaming admin dashboard from Figma designs. Developed reusable React components using Tailwind CSS best practices and clean component architecture.',
-      technologies: ['React', 'Tailwind CSS', 'Redux', 'Context API', 'Figma'],
+        ? 'Tham gia dự án client thực tế từ intern, xây dựng UI responsive với React, Next.js, Vue.js và Flutter. 6 tháng cuối được thăng Team Leader — dẫn dắt team 6 người, sprint planning, code review và delivery.'
+        : 'Joined real client projects as an intern, building responsive UIs with React, Next.js, Vue.js, and Flutter. Promoted to Team Leader for the final 6 months — led a 6-person team, sprint planning, code review, and delivery.',
+      technologies: ['React', 'Next.js', 'Vue.js', 'Flutter', 'Node.js', 'MongoDB', 'MySQL', 'Redux'],
       achievements: language === 'vi'
         ? [
-            'Quản lý application state hiệu quả với React hooks và Context/Redux để đảm bảo code có thể mở rộng và bảo trì',
-            'Tối ưu hóa hiệu suất và SEO, cho phép rendering nhanh và cập nhật real-time mượt mà cho datasets lớn và nội dung động'
+            'Xây dựng UI pixel-perfect từ Figma cho NFT farming game và live-streaming dashboard',
+            'Giảm thời gian tải trang ~60% qua lazy loading, caching và tối ưu asset',
+            'Tối ưu MongoDB/SQL queries cho CRM reports; tích hợp AI — recommendations, forecasting, chatbot'
           ]
         : [
-            'Managed application state efficiently with React hooks and Context/Redux to ensure scalable and maintainable code',
-            'Optimized performance and SEO, enabling fast rendering and smooth real-time updates for large datasets and dynamic content'
-          ]
-    },
-    {
-      id: 3,
-      company: 'Amazing Technology and Solutions Co., Ltd',
-      position: 'Front-end Developer Intern',
-      period: 'September 2023 – December 2023',
-      location: 'Ho Chi Minh City, Vietnam',
-      description: language === 'vi'
-        ? 'Làm việc trên các dự án front-end thực tế để tích lũy kinh nghiệm thực tế trong khi học phát triển UI hiện đại. Học và áp dụng các khái niệm React cốt lõi (components, props, state, hooks) để xây dựng giao diện người dùng tương tác.'
-        : 'Worked on real-world front-end projects to gain hands-on experience while learning modern UI development. Learned and applied core React concepts (components, props, state, hooks) to build interactive user interfaces.',
-      technologies: ['React', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Git'],
-      achievements: language === 'vi'
-        ? [
-            'Sử dụng Tailwind CSS để thiết kế layouts responsive và clean theo modern UI practices',
-            'Khám phá front-end fundamentals và tooling, bao gồm HTML, CSS, JavaScript, Git, và component-based architecture',
-            'Cộng tác với mentors và team members để cải thiện coding practices và hiểu biết về modern frameworks'
-          ]
-        : [
-            'Used Tailwind CSS to design responsive and clean layouts following modern UI practices',
-            'Explored front-end fundamentals and tooling, including HTML, CSS, JavaScript, Git, and component-based architecture',
-            'Collaborated with mentors and team members to improve coding practices and understanding of modern frameworks'
+            'Built pixel-perfect responsive UIs for an NFT farming game and live-streaming dashboard from Figma',
+            'Cut page load time by ~60% via lazy loading, caching, and asset optimization',
+            'Optimized MongoDB and SQL queries for CRM reports; added AI features — recommendations, forecasting, and a chatbot'
           ]
     }
   ];
@@ -150,29 +130,29 @@ const Experience = ({ language }) => {
               <div className="stat-icon">
                 <FiCode />
               </div>
-              <h3>50+</h3>
-              <p>Projects completed</p>
+              <h3>200+</h3>
+              <p>{language === 'vi' ? 'Người dùng hàng ngày' : 'Daily users'}</p>
             </div>
             <div className="stat-card">
               <div className="stat-icon">
                 <FiBriefcase />
               </div>
               <h3>2+</h3>
-              <p>Years experience</p>
+              <p>{language === 'vi' ? 'Năm kinh nghiệm' : 'Years experience'}</p>
             </div>
             <div className="stat-card">
               <div className="stat-icon">
                 <FiMapPin />
               </div>
               <h3>10+</h3>
-              <p>Technologies mastered</p>
+              <p>{language === 'vi' ? 'Cửa hàng đang vận hành' : 'Stores live'}</p>
             </div>
             <div className="stat-card">
               <div className="stat-icon">
                 <FiCalendar />
               </div>
-              <h3>100%</h3>
-              <p>Satisfied clients</p>
+              <h3>400+</h3>
+              <p>{language === 'vi' ? 'Nông trại (FarmTrace)' : 'Farms (FarmTrace)'}</p>
             </div>
           </div>
         </motion.div>
@@ -181,4 +161,4 @@ const Experience = ({ language }) => {
   );
 };
 
-export default Experience; 
+export default Experience;

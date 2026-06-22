@@ -1,25 +1,17 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiMail, FiPhone, FiMapPin, FiSend, FiGithub, FiFacebook } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiSend, FiGithub, FiFacebook, FiArrowUpRight } from 'react-icons/fi';
 import './Contact.css';
 
 const Contact = ({ language }) => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true, rootMargin: '-50px 0px' });
-
   const isVisible = inView;
 
-  const [formData, setFormData] = useState({
-    email: '',
-    subject: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState({ email: '', subject: '', message: '' });
 
   const handleInputChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e) => {
@@ -28,177 +20,144 @@ const Contact = ({ language }) => {
     window.location.href = mailtoLink;
   };
 
-  const contactInfo = [
+  const contactCards = [
     {
       icon: <FiMail />,
-      title: 'Email',
+      label: 'Email',
       value: 'nlphongg10@gmail.com',
-      link: 'mailto:nlphongg10@gmail.com'
+      link: 'mailto:nlphongg10@gmail.com',
+      cta: language === 'vi' ? 'Gửi email' : 'Send email',
     },
     {
       icon: <FiPhone />,
-      title: language === 'vi' ? 'Điện thoại' : 'Phone',
+      label: language === 'vi' ? 'Điện thoại' : 'Phone',
       value: '0378783660',
-      link: 'tel:0378783660'
+      link: 'tel:0378783660',
+      cta: language === 'vi' ? 'Gọi ngay' : 'Call now',
     },
     {
       icon: <FiMapPin />,
-      title: language === 'vi' ? 'Địa chỉ' : 'Address',
-      value: language === 'vi' ? 'TPHCM, Việt Nam' : 'Ho Chi Minh City, Vietnam',
-      link: null
-    }
+      label: language === 'vi' ? 'Địa chỉ' : 'Location',
+      value: language === 'vi' ? 'TP.HCM, Việt Nam' : 'Ho Chi Minh City',
+      link: null,
+      cta: null,
+    },
   ];
 
   return (
     <section id="contact" className={`contact${inView ? ' fade-in' : ''}`} ref={ref}>
       <div className="container">
         <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="section-title">{language === 'vi' ? 'Liên Hệ' : 'Contact'}</h2>
-          <p className="section-subtitle">{language === 'vi' ? 'Hãy liên hệ với tôi nếu bạn có dự án thú vị hoặc muốn hợp tác' : 'Get in touch if you have an interesting project or want to collaborate'}</p>
-        </motion.div>
-
-        <div className="contact-content">
-          <motion.div
-            className="contact-info"
-            initial={{ opacity: 0, x: -50 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <h3>{language === 'vi' ? 'Thông Tin Liên Hệ' : 'Contact Information'}</h3>
-            <p>{language === 'vi' ? 'Bạn có thể liên hệ với tôi qua các kênh sau:' : 'You can contact me through the following channels:'}</p>
-            
-            <div className="contact-items">
-              {contactInfo.map((item, index) => (
-                <motion.div
-                  key={index}
-                  className="contact-item"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                >
-                  <div className="contact-icon">
-                    {item.icon}
-                  </div>
-                  <div className="contact-details">
-                    <h4>{item.title}</h4>
-                    {item.link ? (
-                      <a href={item.link}>{item.value}</a>
-                    ) : (
-                      <span>{item.value}</span>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="social-links">
-              <h4>{language === 'vi' ? 'Theo dõi tôi' : 'Follow me'}</h4>
-              <div className="social-icons">
-                <motion.a
-                  href="https://github.com/nguyenlephong2003"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.2, y: -5 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <FiGithub />
-                </motion.a>
-                <motion.a
-                  href="https://facebook.com/finley353.itsme"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.2, y: -5 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <FiFacebook />
-                </motion.a>
-                <motion.a
-                  href="mailto:nlphongg10@gmail.com"
-                  whileHover={{ scale: 1.2, y: -5 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <FiMail />
-                </motion.a>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            className="contact-form"
-            initial={{ opacity: 0, x: 50 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <h3>{language === 'vi' ? 'Gửi Tin Nhắn' : 'Send Message'}</h3>
-            <form onSubmit={handleSubmit}>
-              <div className="form-group">
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  placeholder={language === 'vi' ? 'Email của bạn' : 'Your email'}
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  placeholder={language === 'vi' ? 'Tiêu đề' : 'Subject'}
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  placeholder={language === 'vi' ? 'Nội dung tin nhắn' : 'Message content'}
-                  rows="5"
-                  required
-                ></textarea>
-              </div>
-              <motion.button
-                type="submit"
-                className="btn btn-primary"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <FiSend />
-                <span>{language === 'vi' ? 'Gửi Tin Nhắn' : 'Send Message'}</span>
-              </motion.button>
-            </form>
-          </motion.div>
-        </div>
-
-        <motion.div
-          className="contact-cta"
+          className="section-header section-header--left"
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.7 }}
         >
-          <h3>{language === 'vi' ? 'Sẵn sàng cho dự án tiếp theo?' : 'Ready for the next project?'}</h3>
-          <p>{language === 'vi' ? 'Tôi luôn sẵn sàng tham gia vào các dự án thú vị và đầy thách thức' : 'I\'m always ready to join interesting and challenging projects'}</p>
-          <motion.a
-            href="mailto:nlphongg10@gmail.com"
-            className="btn btn-secondary"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <span className="section-label">{language === 'vi' ? '04 — Liên hệ' : '04 — Contact'}</span>
+          <h2 className="section-title">
+            {language === 'vi' ? 'Hãy cùng xây dựng điều gì đó' : "Let's build something"}
+          </h2>
+          <p className="section-subtitle section-subtitle--left">
+            {language === 'vi'
+              ? 'Có dự án thú vị hoặc muốn hợp tác? Tôi luôn sẵn sàng.'
+              : 'Have an interesting project or want to collaborate? I\'m always open.'}
+          </p>
+        </motion.div>
+
+        <div className="contact-layout">
+          {/* Left: CTA + social */}
+          <motion.div
+            className="contact-aside"
+            initial={{ opacity: 0, x: -24 }}
+            animate={isVisible ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.1 }}
           >
-            {language === 'vi' ? 'Bắt Đầu Ngay' : 'Get Started Now'}
-          </motion.a>
+            <div className="contact-aside-card">
+              <h3>{language === 'vi' ? 'Sẵn sàng cho dự án tiếp theo' : 'Ready for the next project'}</h3>
+              <p>
+                {language === 'vi'
+                  ? 'Full-stack Developer & Team Lead — React, NestJS, Flutter. Phản hồi trong 24h.'
+                  : 'Full-stack Developer & Team Lead — React, NestJS, Flutter. Response within 24h.'}
+              </p>
+              <a href="mailto:nlphongg10@gmail.com" className="btn btn-primary contact-cta-btn">
+                {language === 'vi' ? 'Bắt đầu ngay' : 'Get started'}
+                <FiArrowUpRight />
+              </a>
+            </div>
+
+            <div className="contact-social-block">
+              <p>{language === 'vi' ? 'Theo dõi' : 'Follow'}</p>
+              <div className="social-row">
+                <a href="https://github.com/nguyenlephong2003" target="_blank" rel="noopener noreferrer"><FiGithub /></a>
+                <a href="https://facebook.com/finley353.itsme" target="_blank" rel="noopener noreferrer"><FiFacebook /></a>
+                <a href="mailto:nlphongg10@gmail.com"><FiMail /></a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right: Form */}
+          <motion.form
+            className="contact-form"
+            onSubmit={handleSubmit}
+            initial={{ opacity: 0, x: 24 }}
+            animate={isVisible ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.7, delay: 0.2 }}
+          >
+            <div className="form-row">
+              <div className="form-group">
+                <label>{language === 'vi' ? 'Email của bạn' : 'Your email'}</label>
+                <input type="email" name="email" value={formData.email} onChange={handleInputChange} required
+                  placeholder="you@email.com" />
+              </div>
+              <div className="form-group">
+                <label>{language === 'vi' ? 'Tiêu đề' : 'Subject'}</label>
+                <input type="text" name="subject" value={formData.subject} onChange={handleInputChange} required
+                  placeholder={language === 'vi' ? 'Dự án hợp tác...' : 'Collaboration project...'} />
+              </div>
+            </div>
+            <div className="form-group">
+              <label>{language === 'vi' ? 'Tin nhắn' : 'Message'}</label>
+              <textarea name="message" value={formData.message} onChange={handleInputChange} rows="6" required
+                placeholder={language === 'vi' ? 'Mô tả dự án của bạn...' : 'Describe your project...'} />
+            </div>
+            <button type="submit" className="btn btn-primary">
+              <FiSend />
+              {language === 'vi' ? 'Gửi tin nhắn' : 'Send message'}
+            </button>
+          </motion.form>
+        </div>
+
+        {/* Contact cards row */}
+        <motion.div
+          className="contact-cards-row"
+          initial={{ opacity: 0, y: 24 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.3 }}
+        >
+          {contactCards.map((card) => (
+            <div key={card.label} className="contact-card">
+              <div className="contact-card-top">
+                <div className="contact-card-icon">{card.icon}</div>
+                <div className="contact-card-body">
+                  <p className="contact-card-label">{card.label}</p>
+                  {card.link ? (
+                    <a href={card.link} className="contact-card-value">{card.value}</a>
+                  ) : (
+                    <p className="contact-card-value">{card.value}</p>
+                  )}
+                </div>
+              </div>
+              {card.cta && card.link && (
+                <a href={card.link} className="contact-card-cta">
+                  {card.cta} <FiArrowUpRight />
+                </a>
+              )}
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>
   );
 };
 
-export default Contact; 
+export default Contact;

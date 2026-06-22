@@ -27,7 +27,7 @@ const Footer = ({ language }) => {
               </div>
               <h3>Nguyen Le Phong</h3>
             </div>
-            <p>{language === 'vi' ? 'Fullstack Developer với 2 năm kinh nghiệm trong phát triển ứng dụng web và mobile.' : 'Fullstack Developer with 2 years of experience in web and mobile app development.'}</p>
+            <p>{language === 'vi' ? 'Full-stack Developer với 2+ năm kinh nghiệm xây dựng ứng dụng web và mobile từ đầu đến production. Team Lead tại Global Logistics Services.' : 'Full-stack Developer with 2+ years building web and mobile apps from scratch to production. Team Lead at Global Logistics Services.'}</p>
           </motion.div>
 
           <motion.div
@@ -42,7 +42,6 @@ const Footer = ({ language }) => {
               <li><a href="#about">{language === 'vi' ? 'Giới thiệu' : 'About'}</a></li>
               <li><a href="#skills">{language === 'vi' ? 'Kỹ năng' : 'Skills'}</a></li>
               <li><a href="#projects">{language === 'vi' ? 'Dự án' : 'Projects'}</a></li>
-              <li><a href="#experience">{language === 'vi' ? 'Kinh nghiệm' : 'Experience'}</a></li>
               <li><a href="#contact">{language === 'vi' ? 'Liên hệ' : 'Contact'}</a></li>
             </ul>
           </motion.div>
